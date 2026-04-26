@@ -44,7 +44,9 @@ namespace EFCore_Assignment2.Migrations
 
                     b.Property<string>("HomeAddress")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("nvarchar(max)")
+                        .HasComputedColumnSql("[Street] + ', ' + [City] + ', ' + [Country] + ' ' + [PostalCode]");
 
                     b.Property<string>("Name")
                         .IsRequired()
